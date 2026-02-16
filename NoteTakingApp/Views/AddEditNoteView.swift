@@ -9,35 +9,30 @@
 import SwiftUI
 
 struct AddEditNoteView: View {
+    var note: Note
     var body: some View {
         VStack {
 
             HStack{
-                // Add New Note Button
-                
+
                 Spacer()
-                Button{
+                Button("Save"){
                     
-                } label: {
-                    Image(systemName: "square.and.pencil")
-                        .resizable()
-                        .frame(width: 30, height: 30)
                 }
             }
             
             HStack{
-                // Title
-                Text("Note Details")
+                // Title of View: Edit
+                Text("Edit Note")
                     .font(.largeTitle)
                     .bold()
                 
+//                TextField(note.title, text: note.title)
+//                    .textFieldStyle(RoundedBorderTextFieldStyle())
+              
                 Spacer()
             }
-            
-            
-            
-            
-            
+                 
             
             Spacer()
         }
@@ -46,5 +41,5 @@ struct AddEditNoteView: View {
 }
 
 #Preview {
-    AddEditNoteView()
+    AddEditNoteView(note: Note(title: "Hello"))
 }

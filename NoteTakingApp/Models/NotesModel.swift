@@ -8,7 +8,7 @@
 import Foundation
 
 
-class Note: Identifiable {
+struct Note: Identifiable {
     let id = UUID()
     var title: String
     var content: String

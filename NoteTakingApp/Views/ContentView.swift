@@ -9,41 +9,63 @@
 import SwiftUI
 
 struct ContentView: View {
+    var note: Note
     var body: some View {
-        VStack {
-
-            HStack{
-                // Add New Note Button
-                Spacer()
-                Button{
-                    
-                } label: {
-                    Image(systemName: "plus")
-                        .resizable()
-                        .frame(width: 20, height: 20)
-                }
-            }
+        
+        NavigationStack{
             
-            HStack{
-                // Title
-                Text("Notes")
-                    .font(.largeTitle)
-                    .bold()
+            VStack {
+
+                HStack{
+                    // Add Note Link
+                    Spacer()
+                    NavigationLink(destination: AddEditNoteView(note: note)){
+                        Image(systemName: "plus")
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+                    
+                }
+                
+                HStack{
+                    // Title of View
+                    Text("Notes")
+                        .font(.largeTitle)
+                        .bold()
+                    
+                    Spacer()
+                }
+                
+                NavigationLink(destination: NoteDetailView(note: note)){
+                    VStack{
+                        HStack{
+                            Text(note.title)
+                                .fontWeight(.bold)
+                            Spacer()
+                        }
+                        HStack{
+                            Text(note.content)
+                            Spacer()
+                        }
+                    }
+                    .padding()
+                }
+                
+                
+                
                 
                 Spacer()
             }
             
-            
-            
-            
-            
-            
-            Spacer()
         }
+        
+        
+        
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(note: Note(title: "Task 1", content: "to do list"))
+        .environmentObject(NotesViewModel())
 }
