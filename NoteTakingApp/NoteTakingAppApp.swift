@@ -11,7 +11,7 @@ import SwiftUI
 struct NoteTakingAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(note: Note(title: "Task 1", content: "to do list"))
+            ContentView()
                 .environmentObject(NotesViewModel())
         }
     }

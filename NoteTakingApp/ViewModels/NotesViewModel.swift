@@ -24,7 +24,7 @@ class NotesViewModel: ObservableObject {
     func addNote(title: String, content: String) {
         guard !title.isEmpty else { return }
         
-        let newNote = Note(title: title)
+        let newNote = Note(title: title, content: content)
         notes.append(newNote)
     }
     

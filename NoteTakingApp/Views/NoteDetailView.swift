@@ -10,68 +10,65 @@
 import SwiftUI
 
 struct NoteDetailView: View {
-//    var notesViewModel: NotesViewModel
+
+    @EnvironmentObject var noteViewModel: NotesViewModel
     var note: Note
     var body: some View {
-        VStack {
+        
+        NavigationStack{
+            VStack {
+                
+                
+                // Edit Note Link
+                HStack{
+                    Spacer()
+                    NavigationLink(destination: AddEditNoteView()){
+                        Image(systemName: "square.and.pencil")
+                            .resizable()
+                            .frame(width: 30, height: 30)
+                    }
 
-            // Edit Note Button
-            HStack{
+                }
+                
+                // Title of note
+                HStack{
+                    Text(note.title)
+                        .font(.title)
+                        .fontWeight(.bold)
+                        .padding(.vertical, 10)
+                    Spacer()
+                }
+                
+                HStack{
+                    
+                    Text(note.content)
+                        .padding(.vertical, 10)
+                    Spacer()
+                }
+                
+                
+                
+                
+                // Display note title and content
                 Spacer()
+                
                 Button{
+                    noteViewModel.toggleCompletion(note: note)
                     
                 } label: {
-                    Image(systemName: "square.and.pencil")
-                        .resizable()
-                        .frame(width: 30, height: 30)
+                    Text(note.isCompleted ? "Mark as Incomplete" : "Mark as Complete")
                 }
-            }
-            
-            // Title of View
-            HStack{
-                Text("Note Details")
-                    .font(.largeTitle)
-                    .bold()
-                Spacer()
-            }
-            
-            // Title of note
-            HStack{
-                Text(note.title)
-                    .font(.title)
-                    .fontWeight(.bold)
-                    .padding(.vertical, 10)
-                Spacer()
-            }
-            
-            HStack{
                 
-                Text(note.content)
-                    .padding(.vertical, 10)
-                Spacer()
-            }
-            
-            
+                .frame(width: 350, height: 60)
+                .foregroundColor(.white)
+                .background(note.isCompleted ? .orange :.green)
+                .cornerRadius(15)
                 
-                 
-            // Display note title and content
-            Spacer()
-            
-            Button{
-//                notesViewModel.toggleCompletion(note: note)
-
-            } label: {
-                Text(note.isCompleted ? "Mark as Incomplete" : "Mark as Complete")
+                
+                
+                
+                
             }
-            
-            .frame(width: 350, height: 60)
-            .foregroundColor(.white)
-            .background(note.isCompleted ? .red :.green)
-            .cornerRadius(15)
-            
-            
-            
-            
             
         }
         .padding()

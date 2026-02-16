@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    var note: Note
+    @EnvironmentObject var noteViewModel: NotesViewModel
     var body: some View {
         
         NavigationStack{
@@ -19,7 +19,7 @@ struct ContentView: View {
                 HStack{
                     // Add Note Link
                     Spacer()
-                    NavigationLink(destination: AddEditNoteView(note: note)){
+                    NavigationLink(destination: AddEditNoteView()){
                         Image(systemName: "plus")
                             .resizable()
                             .frame(width: 20, height: 20)
@@ -36,20 +36,21 @@ struct ContentView: View {
                     Spacer()
                 }
                 
-                NavigationLink(destination: NoteDetailView(note: note)){
-                    VStack{
-                        HStack{
-                            Text(note.title)
-                                .fontWeight(.bold)
-                            Spacer()
+                
+                
+                List {
+                    ForEach(noteViewModel.notes) { item in
+                        
+                        NavigationLink(destination: NoteDetailView(note: Note(title: item.title, content: item.content))){
+
+            
                         }
-                        HStack{
-                            Text(note.content)
-                            Spacer()
-                        }
+                        
+                        
+                        
                     }
-                    .padding()
                 }
+            
                 
                 
                 
@@ -58,14 +59,11 @@ struct ContentView: View {
             }
             
         }
-        
-        
-        
         .padding()
     }
 }
 
 #Preview {
-    ContentView(note: Note(title: "Task 1", content: "to do list"))
+    ContentView()
         .environmentObject(NotesViewModel())
 }
