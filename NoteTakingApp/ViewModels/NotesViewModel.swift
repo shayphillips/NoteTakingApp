@@ -11,6 +11,8 @@ import Combine
 
 class NotesViewModel: ObservableObject {
     private var notesData: Data?
+    
+//    @Published var note: NotesModel?
     @Published var notes: [Note] = [] {
         didSet{
             
@@ -46,13 +48,31 @@ class NotesViewModel: ObservableObject {
     }
     
     func saveNotes() {
-        // encoding method: convert notes to savable format
-        // error handling of encoding
+
+//        do {
+//            let encoder = JSONEncoder()
+//            let data = try encoder.encode(note)
+//            let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent("notes.json")
+//            try data.write(to: url)
+//            self.note = note
+//        }
+//        catch {
+//            print("Error saving notes: \(error.localizedDescription)")
+//        }
     }
     
     func loadNotes() {
-        // decoding method: retrieve saved notes
-        // error handling or decoding and missing data
+        
+//        do {
+//            let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent("notes.json")
+//            let data = try Data(contentsOf: url)
+//            let decoder = JSONDecoder()
+//            let note = try decoder.decode(NotesModel.self, from: data)
+//            self.note = note
+//        }
+//        catch {
+//            print("Error loading notes: \(error.localizedDescription)")
+//        }
     }
     
     

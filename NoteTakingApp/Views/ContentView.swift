@@ -39,16 +39,16 @@ struct ContentView: View {
                 
                 
                 List {
-                    ForEach(noteViewModel.notes) { item in
-                        
-                        NavigationLink(destination: NoteDetailView(note: Note(title: item.title, content: item.content))){
-
-            
-                        }
-                        
-                        
-                        
-                    }
+//                    ForEach(noteViewModel.notes) { item in
+//                        
+//                        NavigationLink(destination: NoteDetailView(note: Note(title: item.title, content: item.content))){
+//
+//            
+//                        }
+//                        
+//                        
+//                        
+//                    }
                 }
             
                 

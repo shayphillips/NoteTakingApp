@@ -7,9 +7,8 @@
 
 import Foundation
 
-
-struct Note: Identifiable {
-    let id = UUID()
+struct Note: Codable {
+    var id: UUID = UUID()
     var title: String
     var content: String
     var isCompleted: Bool
@@ -18,6 +17,13 @@ struct Note: Identifiable {
         self.title = title
         self.content = content
         self.isCompleted = isCompleted
+    }
+    
+    enum CodingKeys: String, CodingKey {
+        case id = "note_id"
+        case title = "note_title"
+        case content = "note_content"
+        case isCompleted
     }
     
 }
