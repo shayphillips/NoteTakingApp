@@ -40,7 +40,7 @@ struct NoteDetailView: View {
                         .strikethrough(note.isCompleted)
                     Spacer()
                 }
-                
+                // Note content
                 HStack{
                     
                     Text(note.content)
@@ -49,9 +49,7 @@ struct NoteDetailView: View {
                 }
                 
                 
-                
-                
-                // Display note title and content
+                // Complete button
                 Spacer()
                 
                 Button{
@@ -65,10 +63,7 @@ struct NoteDetailView: View {
                 .foregroundColor(.white)
                 .background(note.isCompleted ? .orange :.green)
                 .cornerRadius(15)
-                
-                
-                
-                
+  
                 
             }
             

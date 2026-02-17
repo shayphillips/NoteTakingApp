@@ -17,6 +17,10 @@ struct ContentView: View {
             VStack {
 
                 HStack{
+                    Text("Notes")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+                    
                     // Add Note Link
                     Spacer()
                     NavigationLink(destination: AddEditNoteView()){
@@ -45,17 +49,19 @@ struct NoteRowView: View {
         
         NavigationView {
             VStack {
-                
+        
                 NavigationLink(destination: NoteDetailView(note: note)) {
                     VStack {
                         HStack{
                             Text(note.title)
                                 .fontWeight(.bold)
-                                .strikethrough(note.isCompleted)
+                                .foregroundColor(note.isCompleted ? .orange: .green)
+                                .strikethrough(note.isCompleted, color: .black)
                             Spacer()
                         }
                         HStack{
                             Text(note.content)
+                                .foregroundColor(.gray)
                             Spacer()
                         }
                     }

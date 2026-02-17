@@ -13,16 +13,24 @@ struct AddEditNoteView: View {
     @EnvironmentObject var noteViewModel: NotesViewModel
     @Environment(\.dismiss) var dismiss
     
+    var note: Note?
+    
     @State private var noteTitle: String = ""
     @State private var noteContent: String = ""
     @State private var errorMessage: String? = nil
+    
+
     var body: some View {
         VStack {
 
             // Save Button
             HStack{
                 Text("New Note")
+                    .font(.title)
+                    .foregroundColor(.blue)
+                
                 Spacer()
+                
                 Button("Save"){
                     if noteTitle.isEmpty{
                         errorMessage = "Task title cannot be blank."
@@ -34,16 +42,22 @@ struct AddEditNoteView: View {
                 .padding(.vertical, 10)
             }
             
+            // Error message
+            if let errorMessage = errorMessage {
+                Text(errorMessage)
+                    .foregroundColor(.red)
+                    .font(.caption)
+            }
             
-            // New Note Form
-            Form {
-                
-                Section {
-                    TextField("Note Title", text: $noteTitle)
-                    TextEditor(text: $noteContent)
+
+                Form {
+                    Section {
+                        TextField("Note Title", text: $noteTitle)
+                        TextEditor(text: $noteContent)
+                    }
                 }
 
-            }
+            
 
             
             Spacer()
@@ -53,8 +67,6 @@ struct AddEditNoteView: View {
 }
 
 
-
-
 #Preview {
-    AddEditNoteView()
+    AddEditNoteView(note: Note(title: "Task 1", content: "to do list"))
 }
