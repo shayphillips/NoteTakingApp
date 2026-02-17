@@ -13,6 +13,7 @@ struct NoteDetailView: View {
 
     @EnvironmentObject var noteViewModel: NotesViewModel
     var note: Note
+    
     var body: some View {
         
         NavigationStack{
@@ -36,6 +37,7 @@ struct NoteDetailView: View {
                         .font(.title)
                         .fontWeight(.bold)
                         .padding(.vertical, 10)
+                        .strikethrough(note.isCompleted)
                     Spacer()
                 }
                 

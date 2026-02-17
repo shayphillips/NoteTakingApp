@@ -11,6 +11,7 @@ import SwiftUI
 struct AddEditNoteView: View {
     
     @EnvironmentObject var noteViewModel: NotesViewModel
+    @Environment(\.dismiss) var dismiss
     
     @State private var noteTitle: String = ""
     @State private var noteContent: String = ""
@@ -20,12 +21,14 @@ struct AddEditNoteView: View {
 
             // Save Button
             HStack{
+                Text("New Note")
                 Spacer()
                 Button("Save"){
                     if noteTitle.isEmpty{
                         errorMessage = "Task title cannot be blank."
                     } else {
                         noteViewModel.addNote(title: noteTitle, content: noteContent)
+                        dismiss()
                     }
                 }
                 .padding(.vertical, 10)
@@ -35,16 +38,12 @@ struct AddEditNoteView: View {
             // New Note Form
             Form {
                 
-                Section(header: Text("New Note")) {
+                Section {
                     TextField("Note Title", text: $noteTitle)
                     TextEditor(text: $noteContent)
                 }
-                
+
             }
-            .onSubmit {
-                print("form submitted")
-            }
-            
 
             
             Spacer()

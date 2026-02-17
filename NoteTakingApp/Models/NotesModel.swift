@@ -7,13 +7,13 @@
 
 import Foundation
 
-struct Note: Codable {
+struct Note: Codable, Identifiable {
     var id: UUID = UUID()
     var title: String
     var content: String
     var isCompleted: Bool
     
-    init(title: String, content: String = "", isCompleted: Bool = false) {
+    init(title: String, content: String = "None", isCompleted: Bool = false) {
         self.title = title
         self.content = content
         self.isCompleted = isCompleted

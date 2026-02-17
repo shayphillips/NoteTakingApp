@@ -10,19 +10,18 @@ import Combine
 
 
 class NotesViewModel: ObservableObject {
-    private var notesData: Data?
-    
-//    @Published var note: NotesModel?
     @Published var notes: [Note] = [] {
         didSet{
             
         }
     }
     
-    init() {
-        loadNotes()
-    }
     
+    
+//    init() {
+//        loadNotes()
+//    }
+//    
     func addNote(title: String, content: String) {
         guard !title.isEmpty else { return }
         
@@ -43,12 +42,12 @@ class NotesViewModel: ObservableObject {
         }
     }
     
-    func deleteNotes(at offsets: IndexSet) {
-       // method to remove items at specific position
-    }
-    
-    func saveNotes() {
-
+//    func deleteNotes(at offsets: IndexSet) {
+//       // method to remove items at specific position
+//    }
+//    
+//    func saveNotes() {
+//
 //        do {
 //            let encoder = JSONEncoder()
 //            let data = try encoder.encode(note)
@@ -59,10 +58,10 @@ class NotesViewModel: ObservableObject {
 //        catch {
 //            print("Error saving notes: \(error.localizedDescription)")
 //        }
-    }
-    
-    func loadNotes() {
-        
+//    }
+//    
+//    func loadNotes() {
+//        
 //        do {
 //            let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent("notes.json")
 //            let data = try Data(contentsOf: url)
@@ -73,9 +72,9 @@ class NotesViewModel: ObservableObject {
 //        catch {
 //            print("Error loading notes: \(error.localizedDescription)")
 //        }
-    }
-    
-    
+//    }
+//    
+//    
     
     
 }

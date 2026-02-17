@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject var noteViewModel: NotesViewModel
+    @EnvironmentObject var notesViewModel: NotesViewModel
     var body: some View {
         
         NavigationStack{
@@ -24,37 +24,13 @@ struct ContentView: View {
                             .resizable()
                             .frame(width: 20, height: 20)
                     }
-                    
                 }
                 
-                HStack{
-                    // Title of View
-                    Text("Notes")
-                        .font(.largeTitle)
-                        .bold()
-                    
-                    Spacer()
+                List(notesViewModel.notes) { note in
+                    NoteRowView(note: note)
+    
                 }
-                
-                
-                
-                List {
-//                    ForEach(noteViewModel.notes) { item in
-//                        
-//                        NavigationLink(destination: NoteDetailView(note: Note(title: item.title, content: item.content))){
-//
-//            
-//                        }
-//                        
-//                        
-//                        
-//                    }
-                }
-            
-                
-                
-                
-                
+
                 Spacer()
             }
             
@@ -63,7 +39,40 @@ struct ContentView: View {
     }
 }
 
+struct NoteRowView: View {
+    var note: Note
+    var body: some View {
+        
+        NavigationView {
+            VStack {
+                
+                NavigationLink(destination: NoteDetailView(note: note)) {
+                    VStack {
+                        HStack{
+                            Text(note.title)
+                                .fontWeight(.bold)
+                                .strikethrough(note.isCompleted)
+                            Spacer()
+                        }
+                        HStack{
+                            Text(note.content)
+                            Spacer()
+                        }
+                    }
+                }
+                
+                
+            }
+            
+        }
+        .frame(width: 300, height: 100)
+    }
+}
+
 #Preview {
     ContentView()
         .environmentObject(NotesViewModel())
+}
+#Preview {
+    NoteRowView(note: Note(title: "Note 1"))
 }
